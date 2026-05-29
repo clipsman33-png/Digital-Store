@@ -1,0 +1,95 @@
+⃣ Check Balance (ব্যালেন্স চেক)
+আপনার অ্যাকাউন্টে বর্তমান ব্যালেন্স কত আছে তা চেক করার জন্য।
+Endpoint: /api/balance
+Method: GET
+Parameters:
+api_key (Required) - আপনার গোপন API Key।
+🔗 Example Request:
+http://api.tdsprovider.com/api/balance?api_key=TDS-a7b9x2k...
+
+✅ Success Response:
+{
+  "status": "success",
+  "balance": 1550.5
+}
+
+2️⃣ Get Products List (প্রোডাক্ট লিস্ট)
+আমাদের সার্ভারে বর্তমানে কী কী প্রোডাক্ট অ্যাভেইলেবল আছে এবং সেগুলোর ID ও Price জানার জন্য।
+Endpoint: /api/products
+Method: GET
+Parameters:
+api_key (Required)
+🔗 Example Request:
+http://api.tdsprovider.com/api/products?api_key=TDS-a7b9x2k...
+
+✅ Success Response:
+{
+  "status": "success",
+  "products": [
+    {
+      "product_id": "outlook",
+      "name": "Outlook Fresh",
+      "price": 0.9
+    },
+    {
+      "product_id": "edu_android",
+      "name": "Edu (Android Studio)",
+      "price": 1.4
+    }
+  ]
+}
+
+3️⃣ Check Stock (স্টক চেক)
+নির্দিষ্ট কোনো প্রোডাক্টের বর্তমান স্টক কত পিস আছে তা জানার জন্য। (বিঃদ্রঃ API দিয়ে শুধুমাত্র আমাদের অটো-ডেলিভারি Products কেনা যায়, Manually Delivery products কেনা যাবে না)।
+Endpoint: /api/stock
+Method: GET
+Parameters:
+api_key (Required)
+product_id (Required) - প্রোডাক্টের ID (যেমন: outlook, edu_24)।
+🔗 Example Request:
+http://api.tdsprovider.com/api/stock?api_key=TDS-a7b9x2k...&product_id=outlook
+
+✅ Success Response:
+{
+  "status": "success",
+  "product_id": "outlook",
+  "stock": 450
+}
+
+4️⃣ Buy Product (অর্ডার ও ডেলিভারি)
+এই এন্ডপয়েন্টের মাধ্যমে আপনার সার্ভার অটোমেটিক প্রোডাক্ট কিনবে এবং সাথে সাথে ডাটা ডেলিভারি পেয়ে যাবে। (সব মেইল | সেপারেটর দিয়ে ডেলিভারি হবে, শুধু Outlook/Hotmail-এর ক্ষেত্রে ফুল টোকেন যাবে)।
+Endpoint: /api/buy
+Method: POST or GET
+Parameters:
+api_key (Required)
+product_id (Required) - প্রোডাক্টের ID।
+qty (Required) - আপনি কত পিস কিনতে চান (সংখ্যা)।
+🔗 Example Request:
+http://api.tdsprovider.com/api/buy?api_key=TDS-a7b9x2k...&product_id=edu_android&qty=2
+
+✅ Success Response (Edu Mails - | Separator Format):
+{
+  "status": "success",
+  "order_id": "#ID-9P2L4X9Z",
+  "product": "Edu (Android Studio)",
+  "qty": 2,
+  "cost": 2.8,
+  "remaining_balance": 1547.7,
+  "data": [
+    {"data": "student1@edu.com|Password123"},
+    {"data": "student2@edu.com|Password456"}
+  ]
+}
+
+✅ Success Response (Outlook/Hotmail - Full Token Format):
+{
+  "status": "success",
+  "order_id": "#ID-8B9X2K1M",
+  "product": "Outlook Fresh",
+  "qty": 1,
+  "cost": 0.9,
+  "remaining_balance": 1546.8,
+  "data": [
+    {"data": "email|password|refresh_token|client id"}
+  ]
+}
