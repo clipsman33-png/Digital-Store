@@ -1,0 +1,12 @@
+রিকোয়েস্টে কোনো সমস্যা থাকলে API নিচের মতো Error মেসেজ রিটার্ন করবে:
+১. API Key ভুল হলে:
+{"detail": "8895660114:AAEyHeq70CxusJQmHxiOSQK5e5nvSOLkwjg."}
+
+২. IP Whitelist-এ না থাকলে:
+{"detail": "IP 198.51.100.23 is not whitelisted."}
+
+৩. ব্যালেন্স না থাকলে:
+{"detail": "Insufficient balance. Required: 10, Available: 5"}
+
+৪. স্টক না থাকলে:
+{"detail": "Insufficient stock."}
